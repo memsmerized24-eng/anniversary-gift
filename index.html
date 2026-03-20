@@ -1,0 +1,305 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Anniversary Gift</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600&family=Montserrat:wght@300;500&display=swap" rel="stylesheet">
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    height: 100vh;
+    overflow: hidden;
+    font-family: 'Montserrat', sans-serif;
+    color: #fff;
+    background: black;
+}
+
+/* 🎬 VIDEO */
+#bg-video {
+    position: fixed;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    z-index: -3;
+}
+
+/* 🌑 OVERLAY */
+body::after {
+    content: "";
+    position: fixed;
+    inset: 0;
+    background: rgba(0,0,0,0.55);
+    z-index: -2;
+}
+
+/* ⭐ STARS */
+.stars {
+    position: fixed;
+    inset: 0;
+    z-index: -1;
+}
+
+.star {
+    position: absolute;
+    width: 3px;
+    height: 3px;
+    background: white;
+    border-radius: 50%;
+    animation: twinkle 2s infinite alternate;
+}
+
+@keyframes twinkle {
+    from { opacity: 0.2; }
+    to { opacity: 1; }
+}
+
+/* 🧱 LAYOUT */
+.container {
+    display: flex;
+    height: 100vh;
+    padding: 60px 80px;
+    align-items: center;
+    justify-content: space-between;
+}
+
+/* 📄 LEFT */
+.left {
+    width: 55%;
+    display: flex;
+    flex-direction: column;
+    gap: 25px;
+}
+
+/* 🎨 BANNER PANEL */
+.anniv-box {
+    position: relative;
+    padding: 20px 35px;
+    border-radius: 14px;
+    background: linear-gradient(135deg, #2b4fa3, #1b2f6a);
+    border: 1px solid rgba(255,255,255,0.3);
+    box-shadow: 0 0 30px rgba(120,180,255,0.6);
+}
+
+.anniv-box::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(circle at 20% 30%, rgba(255,255,255,0.3), transparent 40%),
+                radial-gradient(circle at 80% 70%, rgba(255,255,255,0.2), transparent 40%);
+    border-radius: 14px;
+}
+
+/* TEXT */
+h1 {
+    font-family: 'Cinzel', serif;
+    font-size: 4rem;
+    text-shadow: 0 0 20px #7dbfff;
+}
+
+.anniv {
+    font-family: 'Cinzel', serif;
+    font-size: 2.6rem;
+    text-align: center;
+}
+
+p {
+    font-size: 1.6rem;
+}
+
+.highlight {
+    color: #ffd27f;
+    font-size: 1.8rem;
+}
+
+.love {
+    font-size: 1.8rem;
+    color: #ffb6ff;
+}
+
+/* BUTTON */
+.btn {
+    padding: 15px 40px;
+    border-radius: 40px;
+    border: none;
+    background: linear-gradient(45deg, #4facfe, #00f2fe);
+    font-size: 1.2rem;
+    cursor: pointer;
+}
+
+/* 🎴 CARD */
+.right {
+    width: 45%;
+    display: flex;
+    justify-content: center;
+}
+
+.card {
+    width: 380px;
+    height: 540px;
+    border-radius: 20px;
+    overflow: hidden;
+    position: relative;
+    box-shadow: 0 0 50px rgba(120,180,255,0.5);
+    transform: scale(0.3);
+    opacity: 0;
+}
+
+.card img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.card-text {
+    position: absolute;
+    bottom: 20px;
+    width: 100%;
+    text-align: center;
+    font-size: 2rem;
+    text-shadow: 0 0 15px gold;
+}
+
+/* 🎴 ANIMATION */
+@keyframes shake {
+    0% { transform: scale(0.3) rotate(0); }
+    50% { transform: scale(0.3) rotate(3deg); }
+    100% { transform: scale(1); }
+}
+
+@keyframes flash {
+    0% { box-shadow: 0 0 20px gold; }
+    50% { box-shadow: 0 0 120px gold; }
+    100% { box-shadow: 0 0 50px gold; }
+}
+
+.reveal-shake {
+    animation: shake 1.2s forwards;
+}
+
+.reveal-card {
+    opacity: 1;
+    transform: scale(1);
+    animation: flash 1s;
+}
+
+/* MOBILE */
+@media (max-width: 900px) {
+    .container {
+        flex-direction: column;
+        padding: 30px;
+        text-align: center;
+    }
+
+    .left, .right {
+        width: 100%;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<!-- 🎬 VIDEO -->
+<video autoplay muted loop playsinline id="bg-video">
+    <source src="your-video.mp4">
+</video>
+
+<!-- ⭐ STARS -->
+<div class="stars" id="stars"></div>
+
+<!-- 🔊 MUSIC -->
+<audio id="bg-music" loop preload="auto">
+    <source src="your-audio.mp3">
+</audio>
+
+<div class="container">
+
+<div class="left">
+
+<h1>Ad Astra Abyssosque</h1>
+
+<div class="anniv-box">
+    <div class="anniv">HAPPY ANNIVERSARY MI TORI</div>
+</div>
+
+<p>Send <span class="highlight">"GENSHIN"</span></p>
+<p>on Messenger to claim your gift</p>
+
+<button class="btn" onclick="start()">Open Gift</button>
+
+<div class="love">HEHEH LOVE YOU! 💙</div>
+
+</div>
+
+<div class="right">
+    <div id="card" class="card">
+
+        <!-- 🔥 PUT YOUR IMAGE HERE -->
+        <img src="your-image.jpg">
+
+        <div class="card-text">⭐ 5★ PREMIUM ⭐</div>
+    </div>
+</div>
+
+</div>
+
+<script>
+
+/* ⭐ STARS */
+const stars = document.getElementById("stars");
+for (let i = 0; i < 100; i++) {
+    let s = document.createElement("div");
+    s.className = "star";
+    s.style.left = Math.random() * 100 + "vw";
+    s.style.top = Math.random() * 100 + "vh";
+    stars.appendChild(s);
+}
+
+/* 🔊 AUTO PLAY FIX */
+const music = document.getElementById("bg-music");
+
+function unlockAudio() {
+    music.volume = 0;
+    music.play().then(() => {
+        let vol = 0;
+        const fade = setInterval(() => {
+            if (vol < 0.8) {
+                vol += 0.05;
+                music.volume = vol;
+            } else {
+                clearInterval(fade);
+            }
+        }, 100);
+    }).catch(()=>{});
+
+    document.removeEventListener("click", unlockAudio);
+    document.removeEventListener("touchstart", unlockAudio);
+}
+
+document.addEventListener("click", unlockAudio);
+document.addEventListener("touchstart", unlockAudio);
+
+/* 🎮 GACHA */
+function start() {
+    const card = document.getElementById("card");
+
+    setTimeout(()=> card.classList.add("reveal-shake"), 300);
+
+    setTimeout(()=>{
+        card.classList.remove("reveal-shake");
+        card.classList.add("reveal-card");
+    },1500);
+}
+
+</script>
+
+</body>
+</html>
